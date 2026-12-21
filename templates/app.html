@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ app.name }} — Core Grid</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0F0C29, #302B63, #24243E);
+            color: white; min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .logo {
+            font-size: 1.5em; font-weight: bold;
+            background: linear-gradient(90deg, #E94560, #00B4D8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .nav a { color: #00B4D8; text-decoration: none; margin-left: 15px; }
+        .back { color: #00B4D8; text-decoration: none; display: inline-block; margin-bottom: 20px; }
+        .app-header { text-align: center; margin-bottom: 40px; }
+        .icon { font-size: 4em; }
+        .name { font-size: 2.5em; margin: 10px 0; }
+        .desc { opacity: 0.8; font-size: 1.1em; }
+        .version {
+            background: rgba(255,255,255,0.1); border-radius: 15px;
+            padding: 20px; margin-bottom: 15px; backdrop-filter: blur(10px);
+        }
+        .v-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .v-num { font-size: 1.4em; font-weight: bold; }
+        .v-date { opacity: 0.6; }
+        .v-changes { opacity: 0.8; margin-bottom: 15px; }
+        .dl-btn {
+            display: inline-block; background: linear-gradient(90deg, #E94560, #00B4D8);
+            color: white; padding: 10px 25px; border-radius: 20px;
+            text-decoration: none; font-weight: bold;
+        }
+        .badge { background: #34C759; padding: 3px 10px; border-radius: 10px; font-size: 0.7em; margin-left: 10px; }
+        .footer {
+            text-align: center; margin-top: 50px; padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.7;
+        }
+        .footer a { color: #00B4D8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/" class="logo">Core Grid</a>
+            <div class="nav">
+                <a href="https://vk.com/club244393931" target="_blank">VK</a>
+            </div>
+        </div>
+        <a href="/" class="back">< Назад</a>
+        <div class="app-header">
+            <div class="icon">{{ app.icon }}</div>
+            <h1 class="name">{{ app.name }}</h1>
+            <p class="desc">{{ app.description }}</p>
+        </div>
+        <h2 style="margin-bottom:20px">Все версии</h2>
+        {% for v in app.versions %}
+        <div class="version">
+            <div class="v-head">
+                <div>
+                    <span class="v-num">v{{ v.version }}</span>
+                    {% if loop.first %}<span class="badge">Последняя</span>{% endif %}
+                </div>
+                <span class="v-date">{{ v.date }}</span>
+            </div>
+            <div class="v-changes">{{ v.changes }}</div>
+            <a href="/download/{{ app_id }}/{{ v.file }}" class="dl-btn">? Скачать</a>
+        </div>
+        {% endfor %}
+        <div class="footer">
+            <p>© 2026 Core Grid | <a href="https://vk.com/club244393931" target="_blank">Наш VK</a></p>
+        </div>
+    </div>
+</body>
+</html>
