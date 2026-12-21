@@ -1,1 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Core Grid — мои приложения</title>
+    <meta name="description" content="Core Grid — каталог приложений для Android и Windows от разработчика">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0F0C29, #302B63, #24243E);
+            color: white; min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .logo {
+            font-size: 2em; font-weight: bold;
+            background: linear-gradient(90deg, #E94560, #00B4D8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav a { color: #00B4D8; text-decoration: none; margin-left: 15px; }
+        .nav a:hover { text-decoration: underline; }
+        h1 { text-align: center; font-size: 2.5em; margin-bottom: 10px;
+             background: linear-gradient(90deg, #E94560, #00B4D8);
+             -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { text-align: center; opacity: 0.7; margin-bottom: 30px; }
+        h2 { margin: 30px 0 15px; font-size: 1.5em; border-bottom: 2px solid #E94560; padding-bottom: 5px; }
+        .app-card {
+            background: rgba(255,255,255,0.1); border-radius: 20px;
+            padding: 25px; margin-bottom: 15px; backdrop-filter: blur(10px);
+        }
+        .app-card:hover { transform: translateY(-3px); transition: 0.3s; }
+        .app-icon { font-size: 2.5em; }
+        .app-name { font-size: 1.5em; margin: 10px 0; }
+        .app-desc { opacity: 0.8; margin-bottom: 15px; }
+        .btn {
+            display: inline-block; background: linear-gradient(90deg, #E94560, #00B4D8);
+            color: white; padding: 10px 25px; border-radius: 20px;
+            text-decoration: none; font-weight: bold;
+        }
+        .footer {
+            text-align: center; margin-top: 50px; padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.7;
+        }
+        .footer a { color: #00B4D8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Core Grid</div>
+            <div class="nav">
+                <a href="https://vk.com/club244393931" target="_blank">VK</a>
+                {% if current_user.is_authenticated %}
+                    <a href="/admin">Админка</a>
+                    <a href="/logout">Выйти</a>
+                {% else %}
+                    <a href="/login">Войти</a>
+                {% endif %}
+            </div>
+        </div>
 
+        <h1>Мои приложения</h1>
+        <p class="subtitle">Разработка Core Grid</p>
+
+        {% if android_apps %}
+        <h2>?? Android</h2>
+        {% for app_id, app in android_apps.items() %}
+        <div class="app-card">
+            <div class="app-icon">{{ app.icon }}</div>
+            <div class="app-name">{{ app.name }} <small style="opacity:0.6">({{ app.versions|length }} версий)</small></div>
+            <div class="app-desc">{{ app.description }}</div>
+            <a href="/app/{{ app_id }}" class="btn">Все версии</a>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if windows_apps %}
+        <h2>?? Windows</h2>
+        {% for app_id, app in windows_apps.items() %}
+        <div class="app-card">
+            <div class="app-icon">{{ app.icon }}</div>
+            <div class="app-name">{{ app.name }}</div>
+            <div class="app-desc">{{ app.description }}</div>
+            <a href="/app/{{ app_id }}" class="btn">Все версии</a>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="footer">
+            <p>© 2026 Core Grid | <a href="https://vk.com/club244393931" target="_blank">Наш VK</a></p>
+        </div>
+    </div>
+</body>
+</html>
