@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core Grid — мои приложения</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:linear-gradient(135deg,#0F0C29,#302B63,#24243E);color:#fff;min-height:100vh;padding:20px}
+.c{max-width:800px;margin:0 auto}
+.h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,.1);padding-bottom:15px;margin-bottom:30px}
+.logo{font-size:2em;font-weight:bold;background:linear-gradient(90deg,#E94560,#00B4D8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h a{color:#00B4D8;text-decoration:none;margin-left:15px}
+h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradient(90deg,#E94560,#00B4D8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;opacity:.7;margin-bottom:25px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+.tab{padding:10px 25px;border-radius:20px;background:rgba(255,255,255,.1);cursor:pointer;border:none;color:#fff;font-size:1em}
+.tab.on{background:linear-gradient(90deg,#E94560,#00B4D8)}
+.card{background:rgba(255,255,255,.1);border-radius:20px;padding:25px;margin-bottom:15px}
+.ic{font-size:2.5em}.nm{font-size:1.4em;margin:8px 0}.ds{opacity:.8;margin-bottom:15px}
+.ver{display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:10px;margin:8px 0}
+.vn{font-weight:bold}.dt{opacity:.6;font-size:.9em}
+.dl{background:linear-gradient(90deg,#E94560,#00B4D8);color:#fff;padding:8px 20px;border-radius:20px;text-decoration:none;font-weight:bold}
+.f{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);opacity:.7}
+.f a{color:#00B4D8;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="c">
+<div class="h"><div class="logo">Core Grid</div><a href="https://vk.com/club244393931" target="_blank">VK</a></div>
+<h1>Мои приложения</h1><p class="sub">Разработка Core Grid</p>
+<div class="tabs"><button class="tab on" onclick="sw('android',this)">📱 Android</button><button class="tab" onclick="sw('windows',this)">💻 Windows</button></div>
+<div id="list"></div>
+<div class="f">© 2026 Core Grid | <a href="https://vk.com/club244393931" target="_blank">Наш VK</a></div>
+</div>
+<script>
+const APPS=[
+{id:"bassbooster",name:"Bass Booster 200",icon:"🔊",platform:"android",desc:"Усилитель басов и эквалайзер. Живые обои, 5 полос, управление из шторки.",versions:[
+{v:"3.5",d:"2026-12-20",c:"Фон из галереи, пресет Обычный",f:"3.5.apk"}
+]}
+];
+let cur="android";
+function sw(p,el){cur=p;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');render()}
+function render(){
+const l=APPS.filter(a=>a.platform===cur);
+document.getElementById('list').innerHTML=l.length?l.map(a=>`<div class="card"><div class="ic">${a.icon}</div><div class="nm">${a.name}</div><div class="ds">${a.desc}</div>${a.versions.map(v=>`<div class="ver"><div><span class="vn">v${v.v}</span> <span class="dt">${v.d}</span><br><small style="opacity:.7">${v.c}</small></div><a class="dl" href="downloads/${a.id}/${v.f}" download>⬇ Скачать</a></div>`).join('')}</div>`).join(''):'<p style="opacity:.6">Пока пусто.</p>';
+}
+render();
+</script>
+</body>
+</html>
