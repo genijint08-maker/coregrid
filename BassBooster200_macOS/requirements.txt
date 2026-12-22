@@ -1,0 +1,4 @@
+PyQt6
+numpy
+sounddevice
+pyinstaller>=6.15.0
