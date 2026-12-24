@@ -15,7 +15,7 @@
     "icon": "🔊",
     "platform": "windows",
     "versions": [
-      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "BassBooster200.exe"}
+      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "https://github.com/genijint08-maker/coregrid/releases/download/v4.007-win/BassBooster200.exe"}
     ]
   }
 }
