@@ -26,7 +26,7 @@ h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradien
 .f{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);opacity:.7}
 .f a{color:#00B4D8;text-decoration:none}
 .badge{display:inline-block;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;margin-left:6px;vertical-align:middle}
-.badge-win{background:#0077FF}
+.badge-win{background:#0077FF}.badge-mac{background:#999}.badge-linux{background:#E95420}
 </style>
 </head>
 <body>
@@ -48,6 +48,8 @@ h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradien
 <div class="tabs">
   <button class="tab on" onclick="sw('android',this)">📱 Android</button>
   <button class="tab" onclick="sw('windows',this)">🪟 Windows</button>
+  <button class="tab" onclick="sw('macos',this)">🍎 macOS</button>
+  <button class="tab" onclick="sw('linux',this)">🐧 Linux</button>
 </div>
 <div id="list"></div>
 <div class="f">© 2026 Core Grid | <a href="https://vk.com/club244393931" target="_blank">Наш VK</a></div>
@@ -56,7 +58,12 @@ h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradien
 const APPS = {{ apps_json | safe }};
 let cur="android";
 function sw(p,el){cur=p;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');render()}
-function badge(p){return p==='windows'?'<span class="badge badge-win">Windows</span>':''}
+function badge(p){
+  if(p==='windows')return '<span class="badge badge-win">Windows</span>';
+  if(p==='macos')return '<span class="badge badge-mac">macOS</span>';
+  if(p==='linux')return '<span class="badge badge-linux">Linux</span>';
+  return '';
+}
 function render(){
   const l=APPS.filter(a=>a.platform===cur);
   document.getElementById('list').innerHTML=l.length?l.map(a=>`<div class="card"><div class="ic">${a.icon}</div><div class="nm">${a.name}${badge(a.platform)}</div><div class="ds">${a.desc}</div>${a.versions.map(v=>`<div class="ver"><div><span class="vn">v${v.v}</span> <span class="dt">${v.d}</span><br><small style="opacity:.7">${v.c}</small></div>${v.f?v.f.startsWith('http')?`<a class="dl" href="${v.f}" target="_blank">⬇ Скачать</a>`:`<a class="dl" href="/download/${a.id}/${v.f}" download>⬇ Скачать</a>`:`<span class="dl soon">Скоро</span>`}</div>`).join('')}</div>`).join(''):'<p style="opacity:.6">Пока пусто.</p>';
