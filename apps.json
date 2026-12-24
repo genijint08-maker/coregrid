@@ -1,4 +1,4 @@
-﻿{
+{
   "123342": {
     "name": "Bass Booster 200",
     "description": "Усилитель басов и эквалайзер. Живые обои, 5 полос, управление из шторки.",
@@ -11,29 +11,11 @@
   },
   "123343": {
     "name": "Bass Booster 200",
-    "description": "Первая версия для Windows. Полный аналог Android-приложения.",
+    "description": "Версия для Windows. Полный аналог Android: 200% громкость, Bass Boost, 5-полосный EQ, Virtualizer, живые обои.",
     "icon": "🔊",
     "platform": "windows",
     "versions": [
-      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая Windows-версия!", "file": "BassBooster200.exe"}
-    ]
-  },
-  "123344": {
-    "name": "Bass Booster 200",
-    "description": "Версия для macOS. Полный аналог Android-приложения.",
-    "icon": "🔊",
-    "platform": "macos",
-    "versions": [
-      {"version": "4.007", "date": "2026-12-23", "changes": "🚧 Скоро будет доступно.", "file": ""}
-    ]
-  },
-  "123345": {
-    "name": "Bass Booster 200",
-    "description": "Версия для Linux. Полный аналог Android-приложения.",
-    "icon": "🔊",
-    "platform": "linux",
-    "versions": [
-      {"version": "4.007", "date": "2026-12-23", "changes": "🚧 Скоро будет доступно.", "file": ""}
+      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "BassBooster200.exe"}
     ]
   }
 }
