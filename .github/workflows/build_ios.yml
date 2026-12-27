@@ -5,125 +5,62 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Create sources
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
         run: |
-          mkdir -p sources/CoreGridStore
-          cat > sources/CoreGridStore/main.m <<'EOF'
-          #import <UIKit/UIKit.h>
-          #import "AppDelegate.h"
-          int main(int argc, char *argv[]) {
-              @autoreleasepool {
-                  return UIApplicationMain(argc, argv, nil, NSStringFromClass([AppDelegate class]));
-              }
-          }
+          cd ios
+          cat > project.yml <<'EOF'
+          name: CoreGridStore
+          options:
+            bundleIdPrefix: com.genijint08
+            deploymentTarget:
+              iOS: "12.0"
+          targets:
+            CoreGridStore:
+              type: application
+              platform: iOS
+              sources:
+                - path: .
+              info:
+                path: Info.plist
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.genijint08.coregridstore
+                  CODE_SIGNING_ALLOWED: NO
+                  CODE_SIGNING_REQUIRED: NO
           EOF
+          xcodegen generate
 
-          cat > sources/CoreGridStore/AppDelegate.h <<'EOF'
-          #import <UIKit/UIKit.h>
-          @interface AppDelegate : UIResponder <UIApplicationDelegate>
-          @property (strong, nonatomic) UIWindow *window;
-          @end
-          EOF
-
-          cat > sources/CoreGridStore/AppDelegate.m <<'EOF'
-          #import "AppDelegate.h"
-          #import "ViewController.h"
-          @implementation AppDelegate
-          - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-              self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-              self.window.rootViewController = [[UINavigationController alloc] initWithRootViewController:[ViewController new]];
-              [self.window makeKeyAndVisible];
-              return YES;
-          }
-          @end
-          EOF
-
-          cat > sources/CoreGridStore/ViewController.h <<'EOF'
-          #import <UIKit/UIKit.h>
-          #import <WebKit/WebKit.h>
-          @interface ViewController : UIViewController <WKNavigationDelegate>
-          @end
-          EOF
-
-          cat > sources/CoreGridStore/ViewController.m <<'EOF'
-          #import "ViewController.h"
-          @interface ViewController ()
-          @property (nonatomic, strong) WKWebView *webView;
-          @end
-          @implementation ViewController
-          - (void)viewDidLoad {
-              [super viewDidLoad];
-              self.title = @"CoreGrid Store";
-              WKWebViewConfiguration *config = [WKWebViewConfiguration new];
-              self.webView = [[WKWebView alloc] initWithFrame:self.view.bounds configuration:config];
-              self.webView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-              self.webView.navigationDelegate = self;
-              [self.view addSubview:self.webView];
-              NSURL *url = [NSURL URLWithString:@"https://genijint08-maker.github.io/coregrid/"];
-              [self.webView loadRequest:[NSURLRequest requestWithURL:url]];
-          }
-          @end
-          EOF
-
-          cat > sources/CoreGridStore/Info.plist <<'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-              <key>CFBundleDisplayName</key>
-              <string>CoreGrid Store</string>
-              <key>CFBundleIdentifier</key>
-              <string>com.genijint08.coregridstore</string>
-              <key>CFBundleName</key>
-              <string>CoreGridStore</string>
-              <key>CFBundlePackageType</key>
-              <string>APPL</string>
-              <key>CFBundleShortVersionString</key>
-              <string>1.0</string>
-              <key>CFBundleVersion</key>
-              <string>1</string>
-              <key>LSRequiresIPhoneOS</key>
-              <true/>
-              <key>UISupportedInterfaceOrientations</key>
-              <array>
-                  <string>UIInterfaceOrientationPortrait</string>
-              </array>
-              <key>NSAppTransportSecurity</key>
-              <dict>
-                  <key>NSAllowsArbitraryLoads</key>
-                  <true/>
-              </dict>
-          </dict>
-          </plist>
-          EOF
-
-      - name: Build (unsigned)
+      - name: Build
         run: |
-          cd sources/CoreGridStore
-          xcodebuild -sdk iphoneos -configuration Release \
-            -arch arm64 \
-            -target CoreGridStore \
+          cd ios
+          xcodebuild -project CoreGridStore.xcodeproj \
+            -scheme CoreGridStore \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            CONFIGURATION_BUILD_DIR="$PWD/build" \
             build
 
       - name: Package IPA
         run: |
-          cd sources/CoreGridStore
+          cd ios
           mkdir -p Payload
-          cp -R build/CoreGridStore.app Payload/
+          cp -R build/Build/Products/Release-iphoneos/CoreGridStore.app Payload/
           zip -r CoreGridStore.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: CoreGridStore-ipa
-          path: sources/CoreGridStore/CoreGridStore.ipa
+          path: ios/CoreGridStore.ipa
