@@ -1,1 +1,64 @@
+name: Build CoreGrid Store IPA
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate Xcode project via XcodeGen
+        run: |
+          brew install xcodegen
+          cat > ios/project.yml <<'EOF'
+          name: CoreGridStore
+          options:
+            bundleIdPrefix: com.genijint08
+            deploymentTarget:
+              iOS: "12.0"
+          targets:
+            CoreGridStore:
+              type: application
+              platform: iOS
+              sources:
+                - path: .
+              info:
+                path: Info.plist
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.genijint08.coregridstore
+                  CODE_SIGNING_ALLOWED: NO
+                  CODE_SIGNING_REQUIRED: NO
+          EOF
+          cd ios
+          xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          cd ios
+          xcodebuild -project CoreGridStore.xcodeproj \
+            -scheme CoreGridStore \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          cd ios
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CoreGridStore.app Payload/
+          zip -r CoreGridStore.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreGridStore-ipa
+          path: ios/CoreGridStore.ipa
