@@ -10,7 +10,7 @@ body{font-family:-apple-system,sans-serif;background:linear-gradient(135deg,#0F0
 .c{max-width:800px;margin:0 auto}
 .h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,.1);padding-bottom:15px;margin-bottom:30px}
 .logo{font-size:2em;font-weight:bold;background:linear-gradient(90deg,#E94560,#00B4D8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.h a{color:#00B4D8;text-decoration:none;margin-left:15px}
+.h a{color:#00B4D8;text-decoration:none;margin-left:15px;font-weight:bold}
 h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradient(90deg,#E94560,#00B4D8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{text-align:center;opacity:.7;margin-bottom:25px}
 .tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
@@ -33,12 +33,6 @@ h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradien
   <div class="logo">Core Grid</div>
   <div>
     <a href="https://vk.com/club244393931" target="_blank">VK</a>
-    {% if session.get('logged_in') %}
-      <a href="/admin">Админка</a>
-      <a href="/logout">Выйти</a>
-    {% else %}
-      <a href="/login">Войти</a>
-    {% endif %}
   </div>
 </div>
 <h1>Мои приложения</h1>
@@ -51,13 +45,46 @@ h1{text-align:center;font-size:2.2em;margin-bottom:5px;background:linear-gradien
 <div class="f">© 2026 Core Grid | <a href="https://vk.com/club244393931" target="_blank">Наш VK</a></div>
 </div>
 <script>
-const APPS = {{ apps_json | safe }};
+const APPS = [
+  {
+    "id": "123342",
+    "name": "Bass Booster 200",
+    "icon": "🔊",
+    "platform": "android",
+    "desc": "Усилитель басов и эквалайзер. Живые обои, 5 полос, управление из шторки.",
+    "versions": [
+      {"v": "4.007", "d": "2026-12-22", "c": "Можно ставить видео на заставку", "f": "https://github.com"},
+      {"v": "3.5", "d": "2026-12-20", "c": "Фон из галереи, пресет Обычный", "f": "https://github.com"}
+    ]
+  },
+  {
+    "id": "123343",
+    "name": "Bass Booster 200",
+    "icon": "🔊",
+    "platform": "windows",
+    "desc": "Версия для Windows. Полный аналог Android: 200% громкость, Bass Boost, 5-полосный EQ, Virtualizer, живые обои.",
+    "versions": [
+      {"v": "4.007", "d": "2026-12-22", "c": "🎉 Первая версия для Windows!", "f": "https://github.com"}
+    ]
+  },
+  {
+    "id": "123344",
+    "name": "CoreDroidix",
+    "icon": "🔋",
+    "platform": "windows",
+    "desc": "Диагностика АКБ для ноутбука и Android-телефона. Проверка износа, ёмкости и состояния батареи.",
+    "versions": [
+      {"v": "1.0", "d": "2026-12-30", "c": "Первый релиз программы для диагностики аккумуляторов", "f": "https://github.com"}
+    ]
+  }
+];
+
 let cur="android";
 function sw(p,el){cur=p;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');render()}
 function badge(p){return p==='windows'?'<span class="badge">Windows</span>':''}
 function render(){
   const l=APPS.filter(a=>a.platform===cur);
-  document.getElementById('list').innerHTML=l.length?l.map(a=>`<div class="card"><div class="ic">${a.icon}</div><div class="nm">${a.name}${badge(a.platform)}</div><div class="ds">${a.desc}</div>${a.versions.map(v=>`<div class="ver"><div><span class="vn">v${v.v}</span> <span class="dt">${v.d}</span><br><small style="opacity:.7">${v.c}</small></div>${v.f?v.f.startsWith('http')?`<a class="dl" href="${v.f}" target="_blank">⬇ Скачать</a>`:`<a class="dl" href="/download/${a.id}/${v.f}" download>⬇ Скачать</a>`:`<span class="dl soon">Скоро</span>`}</div>`).join('')}</div>`).join(''):'<p style="opacity:.6">Пока пусто.</p>';
+  document.getElementById('list').innerHTML=l.length?l.map(a=>`<div class="card"><div class="ic">${a.icon}</div><div class="nm">${a.name}${badge(a.platform)}</div><div class="ds">${a.desc}</div>${a.versions.map(v=>`<div class="ver"><div><span class="vn">v${v.v}</span> <span class="dt">${v.d}</span><br><small style="opacity:.7">${v.c}</small></div>${v.f?`<a class="dl" href="${v.f}" target="_blank">⬇ Скачать</a>`:`<span class="dl soon">Скоро</span>`}</div>`).join('')}</div>`).join(''):'<p style="opacity:.6">Пока пусто.</p>';
 }
 render();
 </script>
