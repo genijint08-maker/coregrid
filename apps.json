@@ -5,8 +5,8 @@
     "icon": "🔊",
     "platform": "android",
     "versions": [
-      {"version": "4.007", "date": "2026-12-22", "changes": "Можно ставить видео на заставку", "file": "bassbooster/4.07.apk"},
-      {"version": "3.5", "date": "2026-12-20", "changes": "Фон из галереи, пресет Обычный", "file": "bassbooster/3.5.apk"}
+      {"version": "4.007", "date": "2026-12-22", "changes": "Можно ставить видео на заставку", "file": "4.07.apk"},
+      {"version": "3.5", "date": "2026-12-20", "changes": "Фон из галереи, пресет Обычный", "file": "3.5.apk"}
     ]
   },
   "123343": {
@@ -15,21 +15,16 @@
     "icon": "🔊",
     "platform": "windows",
     "versions": [
-      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "https://github.com/genijint08-maker/coregrid/releases/download/v4.007-win/BassBooster200.exe"}
+      {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "https://github.com"}
     ]
   },
   "123344": {
     "name": "CoreDroidix",
-    "description": "Диагностика аккумулятора ноутбука/ПК и телефона по USB. Заряд, скорость зарядки, напряжение, температура, здоровье, циклы. Тёмная и светлая темы.",
+    "description": "Диагностика АКБ для ноутбука и Android-телефона. Проверка износа, ёмкости и состояния батареи.",
     "icon": "🔋",
     "platform": "windows",
     "versions": [
-      {
-        "version": "1.0",
-        "date": "2026-12-30",
-        "changes": "Первый релиз: диагностика АКБ ПК и Android по USB",
-        "file": "CoreDroidix/CoreDroidix.exe"
-      }
+      {"version": "1.0", "date": "2026-12-30", "changes": "Первый релиз программы для диагностики аккумуляторов", "file": "https://githubusercontent.com"}
     ]
   }
 }
