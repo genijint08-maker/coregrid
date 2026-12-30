@@ -18,10 +18,9 @@ def save_apps(a):
     with open(APPS_FILE, 'w', encoding='utf-8') as f:
         json.dump(a, f, ensure_ascii=False, indent=2)
 
-apps = load_apps()
-
 @app.route('/')
 def index():
+    apps = load_apps()
     apps_list = []
     for app_id, app in apps.items():
         if app.get('platform') not in ('android', 'windows'):
@@ -39,8 +38,8 @@ def index():
         })
     return render_template('index.html', apps_json=json.dumps(apps_list, ensure_ascii=False))
 
-@app.route('/download/<app_id>/<filename>')
-def download(app_id, filename):
+@app.route('/download/<path:filename>')
+def download(filename):
     return send_from_directory(UPLOAD_FOLDER, filename, as_attachment=True)
 
 @app.route('/login', methods=['GET','POST'])
@@ -61,6 +60,7 @@ def logout():
 def admin():
     if not session.get('logged_in'):
         return redirect(url_for('login'))
+    apps = load_apps()
     if request.method == 'POST':
         action = request.form.get('action')
         if action == 'add_app':
