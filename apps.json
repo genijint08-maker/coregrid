@@ -17,5 +17,19 @@
     "versions": [
       {"version": "4.007", "date": "2026-12-22", "changes": "🎉 Первая версия для Windows!", "file": "https://github.com/genijint08-maker/coregrid/releases/download/v4.007-win/BassBooster200.exe"}
     ]
+  },
+  "123344": {
+    "name": "CoreDroidix",
+    "description": "Диагностика аккумулятора ноутбука/ПК и телефона по USB. Заряд, скорость зарядки, напряжение, температура, здоровье, циклы. Тёмная и светлая темы.",
+    "icon": "🔋",
+    "platform": "windows",
+    "versions": [
+      {
+        "version": "1.0",
+        "date": "2026-12-30",
+        "changes": "Первый релиз: диагностика АКБ ПК и Android по USB",
+        "file": "downloads/CoreDroidix/CoreDroidix.exe"
+      }
+    ]
   }
 }
